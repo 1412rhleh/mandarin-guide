@@ -16,7 +16,7 @@ html,body{height:100%;background:#0b2a3a;font-family:"Malgun Gothic","Apple SD G
 #en{margin-top:.8cqh;color:#7a4b12;font-size:3cqw;line-height:1.3;font-weight:700}
 #title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;opacity:0;transition:opacity .6s;padding:6cqw 6cqw 16cqh;pointer-events:none}
 #title .big{font-size:8.6cqw;font-weight:900;color:#fff;text-shadow:0 .5cqh 0 #e0701a,0 0 2cqh #e0701a,0 1cqh 3cqh #0006;line-height:1.2}
-#title .small{margin-top:1.2cqh;font-size:3.8cqw;color:#fff;font-weight:800;text-shadow:0 .3cqh 1cqh #0008;line-height:1.5}
+#title .small{margin-top:1.2cqh;font-size:3.8cqw;color:#fff;font-weight:800;text-shadow:0 0 .8cqh #000b,0 .2cqh 1cqh #000b,0 0 2cqh #0008;line-height:1.5}
 #title .tang{font-size:10cqw;margin-bottom:.6cqh}
 #ctl{position:absolute;right:2cqw;top:2.2cqh;z-index:5;display:flex;gap:1.4cqw}
 #ctl button{background:#0007;color:#fff;border:0;border-radius:3cqw;font-size:3cqw;padding:.8cqh 2.4cqw;cursor:pointer}
@@ -119,26 +119,38 @@ function tree(x,y,s,T,seed){
   cx.restore()}
 function dol(x,y,s,flip){
   cx.save();cx.translate(x,y);cx.scale(s*(flip?-1:1),s);
-  var stone=cx.createLinearGradient(-30,-150,30,0);stone.addColorStop(0,'#a39d96');stone.addColorStop(1,'#625d58');var edge='#46423e',mid='#8d877f';
-  cx.fillStyle='rgba(0,0,0,.24)';cx.beginPath();cx.ellipse(0,2,40,8,0,0,7);cx.fill();
-  cx.lineJoin='round';cx.lineWidth=2;cx.strokeStyle=edge;cx.fillStyle=stone;
-  cx.beginPath();cx.moveTo(-30,0);cx.bezierCurveTo(-37,-36,-32,-66,-24,-88);cx.lineTo(24,-88);cx.bezierCurveTo(32,-66,37,-36,30,0);cx.closePath();cx.fill();cx.stroke();
-  cx.beginPath();cx.ellipse(-28,-112,6,9,0,0,7);cx.ellipse(28,-112,6,9,0,0,7);cx.fill();cx.stroke();
-  cx.beginPath();cx.ellipse(0,-111,27,29,0,0,7);cx.fill();cx.stroke();
-  cx.fillStyle=mid;cx.beginPath();cx.ellipse(0,-127,35,7.5,0,0,7);cx.fill();cx.stroke();
-  cx.fillStyle=stone;cx.beginPath();cx.moveTo(-24,-128);cx.bezierCurveTo(-27,-160,27,-160,24,-128);cx.closePath();cx.fill();cx.stroke();
-  cx.strokeStyle='rgba(40,36,32,.45)';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(-24,-136);cx.quadraticCurveTo(0,-128,24,-136);cx.stroke();
-  cx.lineWidth=2;cx.strokeStyle=edge;
-  [-10,10].forEach(function(ex){cx.fillStyle='#bdb6ad';cx.beginPath();cx.ellipse(ex,-115,6.8,8.8,0,0,7);cx.fill();cx.stroke();cx.fillStyle='#3a3734';cx.beginPath();cx.ellipse(ex,-114,2.8,3.6,0,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.7)';cx.beginPath();cx.arc(ex-1.2,-116,1,0,7);cx.fill()});
-  cx.fillStyle=mid;cx.beginPath();cx.ellipse(0,-104,9,6,0,0,7);cx.fill();cx.stroke();cx.fillStyle='rgba(30,28,26,.7)';cx.beginPath();cx.arc(-3,-103,1.3,0,7);cx.arc(3,-103,1.3,0,7);cx.fill();
-  cx.strokeStyle=edge;cx.lineWidth=2;cx.beginPath();cx.moveTo(-11,-94);cx.quadraticCurveTo(0,-88,11,-94);cx.stroke();
-  cx.lineCap='round';
-  [[-27,-84,-35,-62,-9,-49,-5,-47],[27,-84,36,-72,10,-70,6,-70]].forEach(function(a){cx.strokeStyle=edge;cx.lineWidth=13;cx.beginPath();cx.moveTo(a[0],a[1]);cx.quadraticCurveTo(a[2],a[3],a[4],a[5]);cx.stroke();cx.strokeStyle=mid;cx.lineWidth=9;cx.beginPath();cx.moveTo(a[0],a[1]);cx.quadraticCurveTo(a[2],a[3],a[4],a[5]);cx.stroke();cx.fillStyle=mid;cx.strokeStyle=edge;cx.lineWidth=2;cx.beginPath();cx.ellipse(a[6],a[7],11,7.5,0,0,7);cx.fill();cx.stroke()});
-  for(var i=0;i<46;i++){var px=(rnd(i)-.5)*58,py=-rnd(i+9)*150;if(py<-92&&Math.abs(px)>26)continue;cx.fillStyle='rgba(40,36,32,'+(.22+rnd(i+3)*.25)+')';cx.beginPath();cx.arc(px,py,.7+rnd(i+5)*1.4,0,7);cx.fill()}
-  cx.fillStyle='rgba(90,132,60,.38)';cx.beginPath();cx.ellipse(-16,-5,15,6,0,0,7);cx.ellipse(14,-8,10,5,0,0,7);cx.fill();
-  if(SEA==='winter'){cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.ellipse(0,-149,15,6,0,0,7);cx.ellipse(-26,-130,9,3.5,0,0,7);cx.ellipse(26,-130,9,3.5,0,0,7);cx.fill()}
-  cx.restore()}
-function bgFar(T){
+  var stone=cx.createLinearGradient(-30,-190,30,0);stone.addColorStop(0,'#aaa49c');stone.addColorStop(1,'#5f5a55');var edge='#433f3b',mid='#8f8982',lite='#bdb7ae';
+  cx.lineJoin='round';cx.lineCap='round';
+  cx.fillStyle='rgba(0,0,0,.26)';cx.beginPath();cx.ellipse(0,3,40,8,0,0,7);cx.fill();
+  // 받침
+  cx.fillStyle='#57524d';cx.strokeStyle=edge;cx.lineWidth=2;cx.beginPath();cx.ellipse(0,-2,32,7,0,0,7);cx.fill();cx.stroke();
+  // 몸통(길쭉한 기둥)
+  cx.fillStyle=stone;cx.beginPath();cx.moveTo(-26,-3);cx.bezierCurveTo(-29,-40,-27,-80,-21,-108);cx.lineTo(21,-108);cx.bezierCurveTo(27,-80,29,-40,26,-3);cx.closePath();cx.fill();cx.stroke();
+  // 얼굴: 위아래로 긴 둥근 얼굴
+  cx.beginPath();cx.ellipse(0,-136,25,32,0,0,7);cx.fill();cx.stroke();
+  cx.beginPath();cx.ellipse(0,-124,26,22,0,0,7);cx.fill();
+  // 벙거지(모자): 챙 + 둥근 크라운
+  cx.fillStyle=mid;cx.beginPath();cx.ellipse(0,-160,30,6.5,0,0,7);cx.fill();cx.stroke();
+  cx.fillStyle=stone;cx.beginPath();cx.moveTo(-23,-160);cx.bezierCurveTo(-25,-198,25,-198,23,-160);cx.closePath();cx.fill();cx.stroke();
+  cx.strokeStyle='rgba(40,36,32,.4)';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(-22,-167);cx.quadraticCurveTo(0,-160,22,-167);cx.stroke();
+  // 눈두덩과 큰 눈
+  cx.strokeStyle=edge;cx.lineWidth=3;cx.beginPath();cx.moveTo(-18,-151);cx.quadraticCurveTo(-9,-157,-2,-150);cx.moveTo(2,-150);cx.quadraticCurveTo(9,-157,18,-151);cx.stroke();
+  cx.lineWidth=2;
+  [-9.5,9.5].forEach(function(ex){cx.fillStyle=lite;cx.beginPath();cx.ellipse(ex,-143,7.6,9,0,0,7);cx.fill();cx.stroke();cx.fillStyle='#35322f';cx.beginPath();cx.ellipse(ex,-142,3,3.6,0,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(ex-1.3,-144,1,0,7);cx.fill()});
+  // 길고 넓은 코
+  cx.fillStyle=mid;cx.beginPath();cx.moveTo(-3.5,-148);cx.lineTo(3.5,-148);cx.quadraticCurveTo(7,-132,10,-127);cx.quadraticCurveTo(0,-121,-10,-127);cx.quadraticCurveTo(-7,-132,-3.5,-148);cx.closePath();cx.fill();cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(-1,-144);cx.lineTo(-2.5,-130);cx.stroke();
+  // 입: 넓게 다문 미소
+  cx.strokeStyle=edge;cx.lineWidth=2.4;cx.beginPath();cx.moveTo(-14,-113);cx.quadraticCurveTo(0,-105,14,-113);cx.stroke();
+  cx.lineWidth=1.4;cx.beginPath();cx.moveTo(-15,-114);cx.lineTo(-17,-117);cx.moveTo(15,-114);cx.lineTo(17,-117);cx.stroke();
+  // 팔: 한 손은 배, 한 손은 가슴
+  [[-22,-104,-31,-82,-6,-66,-3,-64],[22,-104,32,-90,8,-90,5,-90]].forEach(function(a){cx.strokeStyle=edge;cx.lineWidth=13;cx.beginPath();cx.moveTo(a[0],a[1]);cx.quadraticCurveTo(a[2],a[3],a[4],a[5]);cx.stroke();cx.strokeStyle=mid;cx.lineWidth=9;cx.beginPath();cx.moveTo(a[0],a[1]);cx.quadraticCurveTo(a[2],a[3],a[4],a[5]);cx.stroke();
+    cx.fillStyle=mid;cx.strokeStyle=edge;cx.lineWidth=2;cx.beginPath();cx.ellipse(a[6],a[7],11,7.5,0,0,7);cx.fill();cx.stroke();cx.strokeStyle='rgba(40,36,32,.5)';cx.lineWidth=1.2;for(var q=-1;q<=1;q++){cx.beginPath();cx.moveTo(a[6]+q*4-2,a[7]-5);cx.lineTo(a[6]+q*4-2,a[7]+4);cx.stroke()}});
+  // 현무암 구멍
+  for(var i=0;i<60;i++){var px=(rnd(i)-.5)*54,py=-rnd(i+9)*195;if(py<-108&&Math.abs(px)>24)continue;if(py<-140&&py>-152&&Math.abs(px)<20)continue;cx.fillStyle='rgba(38,34,30,'+(.2+rnd(i+3)*.28)+')';cx.beginPath();cx.arc(px,py,.7+rnd(i+5)*1.5,0,7);cx.fill()}
+  cx.fillStyle='rgba(90,132,60,.38)';cx.beginPath();cx.ellipse(-15,-6,15,6,0,0,7);cx.ellipse(14,-9,10,5,0,0,7);cx.fill();
+  if(SEA==='winter'){cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.ellipse(0,-193,14,5,0,0,7);cx.ellipse(-24,-163,9,3,0,0,7);cx.ellipse(24,-163,9,3,0,0,7);cx.fill()}
+  cx.restore()}function bgFar(T){
   var g=cx.createLinearGradient(0,0,0,400);g.addColorStop(0,P.t);g.addColorStop(1,P.b);cx.fillStyle=g;cx.fillRect(0,0,360,640);
   var big=SEA==='summer';var sg=cx.createRadialGradient(292,70,4,292,70,(big?95:62)+4*Math.sin(T*2));sg.addColorStop(0,'#fffbd0');sg.addColorStop(.3,SEA==='winter'?'rgba(255,255,255,.55)':'#ffd86b');sg.addColorStop(1,'rgba(255,216,107,0)');cx.fillStyle=sg;cx.beginPath();cx.arc(292,70,110,0,7);cx.fill();
   for(var i=0;i<3;i++){var cxp=wrap(T*5+i*140,470)-60,cyp=48+i*36;cx.fillStyle=SEA==='winter'?'rgba(240,245,250,.95)':'rgba(255,255,255,.85)';cx.beginPath();cx.ellipse(cxp,cyp,38,11,0,0,7);cx.ellipse(cxp+22,cyp-8,24,11,0,0,7);cx.ellipse(cxp-20,cyp-5,20,9,0,0,7);cx.fill()}
@@ -153,7 +165,7 @@ function bgFar(T){
   // 제목 뒤 어두운 띠(글자 가독성)
   var db=cx.createRadialGradient(181,450,10,181,450,200);db.addColorStop(0,P.dark);db.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=db;cx.fillRect(0,330,360,310);
   // 돌하르방 한 쌍
-  dol(38,618,.92,false);dol(322,618,.92,true);
+  dol(38,620,.8,false);dol(322,620,.8,true);
 }
 function bgGrove(T){
   var i,g=cx.createLinearGradient(0,0,0,640);g.addColorStop(0,P.t);g.addColorStop(.55,P.b);g.addColorStop(1,P.g1);cx.fillStyle=g;cx.fillRect(0,0,360,640);
@@ -365,7 +377,7 @@ var scenes=[
   {e:'🧺',kr:['바구니·가위는 꼭 반납','미반납 시 10,000원'],en:'Return them (10,000 won fee if not)',ok:true},
   {e:'👜',kr:['가방·주머니에 귤을 넣으면','즉시 퇴장, 환불 불가'],en:'Bags/pockets: ejection, no refund',ok:false},
   {e:'🎫',kr:['일반 입장 고객에게는','바구니·가위를 드리지 않아요'],en:'No baskets or scissors for general visitors',ok:null}]},
- {type:'far',title:'귤이 아닌 추억을<br>선사하겠습니다',small:'We give you memories that last.<br>엉또폭포 감귤밭 · Eongtto Falls Mandarin Farm',dur:8}
+ {type:'far',title:'귤이 아닌 추억을<br>선사하겠습니다',small:'We don\'t just give you tangerines —<br>we give you memories that last.<br>엉또폭포 감귤밭 · Eongtto Falls Mandarin Farm',dur:8}
 ];
 var total=0,starts=[];scenes.forEach(function(s){starts.push(total);total+=s.dur});
 
